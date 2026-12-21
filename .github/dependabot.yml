@@ -17,6 +17,9 @@ updates:
 
     cooldown:
       default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
 
   # vally skill linter (pinned to match github/awesome-copilot's marketplace gate)
   - package-ecosystem: "npm"
