@@ -28,6 +28,8 @@ to `## [X.Y.Z] — YYYY-MM-DD` (see RELEASING.md).
 
 ### Changed
 
+- **`winui` and `winappcli` plugins** move to WinApp CLI 0.9.0, pinned to
+  microsoft/winappCli `v0.9.0` ([release notes](https://github.com/microsoft/winappCli/releases/tag/v0.9.0)).
 - Broadened the README and contribution guide to Windows development and
   debugging, including apps, services, and kernel-mode drivers. Existing plugin
   listings and functionality are unchanged.
