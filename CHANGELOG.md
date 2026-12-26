@@ -14,6 +14,10 @@ to `## [X.Y.Z] — YYYY-MM-DD` (see RELEASING.md).
 
 ### Added
 
+- **Google Antigravity support**: install and update instructions for
+  `winappcli`, `winui`, and `windbg` via `agy plugin install` (or manual
+  `%USERPROFILE%\.gemini\config\plugins\` / `.agents\plugins\` discovery in the
+  Antigravity App and IDE).
 - **`windbg` plugin**: focused WinDbg diagnosis workflows,
   deterministic output validation, contrarian review, and public
   WinDbg-Feedback guidance.
