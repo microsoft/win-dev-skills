@@ -35,7 +35,7 @@ the manifests each host needs:
 
 ```text
 plugins/<name>/
-  plugin.json                  Agent Plugins manifest with "$schema" (Copilot, Codex)
+  plugin.json                  Agent Plugins manifest with "$schema" (Copilot, Codex, Antigravity)
   .claude-plugin/plugin.json   Claude Code manifest (same name and version)
   skills/<skill>/SKILL.md      one folder per skill
   com.github.copilot/agents/   optional Copilot agents
