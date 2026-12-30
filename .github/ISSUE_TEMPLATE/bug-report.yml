@@ -28,6 +28,7 @@ body:
         - OpenAI Codex
         - OpenClaw
         - OpenCode
+        - Google Antigravity
         - Other
     validations:
       required: true
@@ -61,7 +62,7 @@ body:
     id: copilot-version
     attributes:
       label: Host version
-      description: e.g. output of `copilot --version`, `claude --version`, or `codex --version`
+      description: e.g. output of `copilot --version`, `claude --version`, `codex --version`, or `agy --version`
       placeholder: e.g. 1.0.87
     validations:
       required: false

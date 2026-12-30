@@ -4,11 +4,11 @@ Agent plugins for Windows development and debugging—from apps and services to 
 
 | Plugin | What it's for | Maintained in | Hosts |
 |---|---|---|---|
-| **`winappcli`** | Packaging, signing, and distributing Windows apps with [WinApp CLI](https://github.com/microsoft/winappCli): MSIX, certificates, package identity, appxmanifest, Windows SDK setup, and the Microsoft Store. Works with Electron, .NET, C++, Rust, Flutter, and Tauri. | [microsoft/winappCli](https://github.com/microsoft/winappCli/tree/main/plugins/winapp) | Copilot, Claude Code, Codex, OpenClaw, OpenCode |
-| **`winui`** | Native Windows apps with **WinUI 3** and the **Windows App SDK**: scaffold, design, build, run, test, package, and ship. | [microsoft/winappCli](https://github.com/microsoft/winappCli/tree/main/plugins/winui) | Copilot, Claude Code, Codex, OpenClaw, OpenCode |
-| **`windbg`** | WinDbg diagnosis workflows and report validation for applications, services, UMDF/user-mode drivers, and kernel-mode drivers. [Feedback](https://github.com/microsoft/WinDbg-Feedback/issues). | [This repo](plugins/windbg/README.md) | Copilot, Claude Code, Codex, OpenCode |
+| **`winappcli`** | Packaging, signing, and distributing Windows apps with [WinApp CLI](https://github.com/microsoft/winappCli): MSIX, certificates, package identity, appxmanifest, Windows SDK setup, and the Microsoft Store. Works with Electron, .NET, C++, Rust, Flutter, and Tauri. | [microsoft/winappCli](https://github.com/microsoft/winappCli/tree/main/plugins/winapp) | Copilot, Claude Code, Codex, OpenClaw, OpenCode, Antigravity |
+| **`winui`** | Native Windows apps with **WinUI 3** and the **Windows App SDK**: scaffold, design, build, run, test, package, and ship. | [microsoft/winappCli](https://github.com/microsoft/winappCli/tree/main/plugins/winui) | Copilot, Claude Code, Codex, OpenClaw, OpenCode, Antigravity |
+| **`windbg`** | WinDbg diagnosis workflows and report validation for applications, services, UMDF/user-mode drivers, and kernel-mode drivers. [Feedback](https://github.com/microsoft/WinDbg-Feedback/issues). | [This repo](plugins/windbg/README.md) | Copilot, Claude Code, Codex, OpenCode, Antigravity |
 
-On Codex, OpenClaw, and OpenCode, skills load; agents aren't available.
+On Codex, OpenClaw, OpenCode, and Antigravity, skills load; agents aren't available.
 
 Plugins are either hosted here under `plugins/<name>/` or maintained in another repo and pinned to a release; both are first-class. `winappcli` and `winui` are maintained in [microsoft/winappCli](https://github.com/microsoft/winappCli); file their issues and PRs there.
 
@@ -103,6 +103,18 @@ Get-ChildItem $src -Directory | ForEach-Object {
 
 The links are junctions, so `git pull` in the clone picks up skill updates. OpenCode loads skills, not agents.
 
+### Google Antigravity
+
+Antigravity doesn't support third-party Git marketplaces yet, but `agy plugin install` installs [Agent Plugins](https://agent-plugins.org/specification) packages directly from a GitHub subfolder URL (replace `main` with a release tag from [`.github/plugin/marketplace.json`](.github/plugin/marketplace.json) to pin a version):
+
+```powershell
+agy plugin install https://github.com/microsoft/winappCli/tree/main/plugins/winapp
+agy plugin install https://github.com/microsoft/winappCli/tree/main/plugins/winui/agent-plugin
+agy plugin install https://github.com/microsoft/win-dev-skills/tree/main/plugins/windbg
+```
+
+Plugins install to `%USERPROFILE%\.gemini\config\plugins\<plugin>` (`~/.gemini/config/plugins/<plugin>` on macOS/Linux) and load across the Antigravity App, Antigravity CLI, Antigravity IDE, and IDE extensions. Without the CLI, clone the maintaining repo and copy or link that plugin folder into `$env:USERPROFILE\.gemini\config\plugins\<plugin>` (or `.agents\plugins\<plugin>` in a workspace). Antigravity loads skills, not agents; invoke skills by name (e.g. `/winui-setup`) or check installed plugins with `agy plugin list`.
+
 ### Next steps
 
 Start a new session and ask for a real task, for example:
@@ -117,6 +129,7 @@ When a catalog entry moves to a new version, update with your host's usual comma
 copilot plugin marketplace update win-dev-skills; copilot plugin update <plugin>@win-dev-skills
 claude plugin marketplace update win-dev-skills; claude plugin update <plugin>@win-dev-skills
 codex plugin marketplace upgrade win-dev-skills
+agy plugin install <plugin-github-url>
 ```
 
 Tags up to `v0.7.1` of this repo contain the `winui` plugin itself, so `https://github.com/microsoft/win-dev-skills.git#v0.7.1` still installs that version.
